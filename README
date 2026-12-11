@@ -1,0 +1,32 @@
+Amethyst tools adds donut smp tools into the game! Instead of little customizability, I have implemented a system where you hold shift for their special abilities! If you don't hold shift while mining/breaking blocks using the tools, they will act like regular diamond tools.
+
+Features:
+
+Amethyst Pickaxe
+
+3×3 Mining: Hold Shift while mining to break a 3×3 area at once.
+Supports enchantments
+Uses 1 durability per 3 blocks mined, rounded up.
+Cannot break normally unbreakable blocks such as Bedrock and End Portal Frames.
+
+Amethyst Axe
+
+Tree Feller: Hold Shift while breaking a log to break connected logs automatically.
+Tree Feller has a 250-block limit
+Supports enchantments
+Crafting Recipes
+
+Both tools are obtainable in Survival Mode through crafting.
+
+Amethyst Pickaxe: Crafted using 1 Diamond, 2 Amethyst Shards, and 2 Sticks, and the diamond in between the 2 amethyst shards.
+Amethyst Axe: Crafted using 1 Diamond, 2 Amethyst Shards, and 2 Sticks in an axe-shaped pattern, with the diamond in between the amethyst shards as well.
+Compatibility
+
+Built for Minecraft Fabric.
+Requires Fabric Loader and Fabric API.
+
+Installation:
+Download the Amethyst Tools .jar file. 
+Make sure you have Minecraft and Fabric Loader installed. 
+Place the downloaded .jar file into your Minecraft mods folder. 
+Launch Minecraft using your Fabric installation.
