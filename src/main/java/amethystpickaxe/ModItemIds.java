@@ -17,4 +17,6 @@ public class ModItemIds {
             create("amethyst_pickaxe");
     public static final ResourceKey<Item> AMETHYST_AXE =
             create("amethyst_axe");
+    public static final ResourceKey<Item> AMETHYST_HOE =
+            create("amethyst_hoe");
 }

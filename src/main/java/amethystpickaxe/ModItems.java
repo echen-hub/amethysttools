@@ -8,6 +8,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.HoeItem;
 
 public class ModItems {
 
@@ -25,6 +26,17 @@ public class ModItems {
             new Item.Properties()
                     .axe(ToolMaterial.DIAMOND, 5.0F, -3.0F)
                     .enchantable(10)
+    );
+
+    public static final Item AMETHYST_HOE = register(
+            ModItemIds.AMETHYST_HOE,
+            properties -> new HoeItem(
+                    ToolMaterial.DIAMOND,
+                    0.0F,
+                    -3.0F,
+                    properties
+            ),
+            new Item.Properties().enchantable(10)
     );
 
     public static Item register(
@@ -48,6 +60,7 @@ public class ModItems {
                 .register((creativeTab) -> {
                     creativeTab.accept(AMETHYST_PICKAXE);
                     creativeTab.accept(AMETHYST_AXE);
+                    creativeTab.accept(AMETHYST_HOE);
                 });
     }
 }

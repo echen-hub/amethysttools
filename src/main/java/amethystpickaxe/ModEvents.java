@@ -15,11 +15,62 @@ import net.minecraft.world.level.block.LeavesBlock;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.world.level.block.state.BlockState;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.core.Direction;
 
 
 public class ModEvents {
 
     public static void initialize() {
+
+        UseBlockCallback.EVENT.register((player, level, hand, hitResult) -> {
+
+            if (!player.isShiftKeyDown()) return InteractionResult.PASS;
+            if (!player.getItemInHand(hand).is(ModItems.AMETHYST_HOE)) return InteractionResult.PASS;
+
+            if (level.isClientSide()) return InteractionResult.SUCCESS;
+            if (player.isSpectator()) return InteractionResult.PASS;
+
+            var tool = player.getItemInHand(hand);
+            BlockPos center = hitResult.getBlockPos();
+
+            boolean tilledSomething = false;
+
+            for (int x = -1; x <= 1; x++) {
+                for (int z = -1; z <= 1; z++) {
+
+                    if (tool.isEmpty()) break;
+
+                    BlockPos target = center.offset(x, 0, z);
+
+                    BlockHitResult targetHit = new BlockHitResult(
+                            Vec3.atCenterOf(target),
+                            Direction.UP,
+                            target,
+                            false
+                    );
+
+                    UseOnContext context = new UseOnContext(
+                            player,
+                            hand,
+                            targetHit
+                    );
+
+                    InteractionResult result = ModItems.AMETHYST_HOE.useOn(context);
+
+                    if (result.consumesAction()) {
+                        tilledSomething = true;
+                    }
+                }
+            }
+
+            return tilledSomething
+                    ? InteractionResult.SUCCESS
+                    : InteractionResult.PASS;
+        });
 
         PlayerBlockBreakEvents.BEFORE.register(
                 (level, player, pos, state, blockEntity) -> {
