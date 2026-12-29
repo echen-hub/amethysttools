@@ -14,12 +14,18 @@ Amethyst Axe
 Tree Feller: Hold Shift while breaking a log to break connected logs automatically.
 Tree Feller has a 250-block limit
 Supports enchantments
-Crafting Recipes
 
-Both tools are obtainable in Survival Mode through crafting.
+Amethyst Hoe 
+3x3 Tilling: Hold Shift while right-clicking a block to till a 3×3 area at once. 
+Supports enchantments 
+Uses normal hoe durability mechanics
+
+All three tools are obtainable in Survival Mode through crafting.
 
 Amethyst Pickaxe: Crafted using 1 Diamond, 2 Amethyst Shards, and 2 Sticks, and the diamond in between the 2 amethyst shards.
 Amethyst Axe: Crafted using 1 Diamond, 2 Amethyst Shards, and 2 Sticks in an axe-shaped pattern, with the diamond in between the amethyst shards as well.
+Amethyst Hoe: Crafted using 1 Diamond, 1 Amethyst Shard, and 2 Sticks in a hoe-shaped pattern, with the diamond on the upper left corner.
+
 Compatibility
 
 Built for Minecraft Fabric.
